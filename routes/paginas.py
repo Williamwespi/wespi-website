@@ -304,6 +304,7 @@ def offerte(
 
 OFFERTE_DIENSTEN = {
     "kledingfotografie": "Kledingfotografie",
+    "ai-modelfotografie": "AI-modelfotografie",
     "packshotfotografie": "Packshotfotografie",
     "beeldbewerking": "Beeldbewerking",
     "data": "Productdata",

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}AI-modelfotografie voor kleding | Wespi{% endblock %}
-{% block meta_description %}Breid je kledingfotografie bij Wespi uit met AI-modelbeelden, lifestylefoto's en video's. Van professionele productfoto tot een complete collectiepresentatie.{% endblock %}
+{% block title %}AI-modelfotografie voor kledingwebshops | Wespi{% endblock %}
+{% block meta_description %}AI-modelfoto's, lifestylebeelden en video's voor modemerken en retailers, met handmatige retouche en kwaliteitscontrole. Eén modelfoto €9,99 excl. btw.{% endblock %}
 {% block canonical %}<link rel="canonical" href="https://www.wespi.nl/productfotografie/kledingfotografie/ai-modelfotografie">{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{{ url_for('static', path='css/kledingfotografie/ai-modelfotografie.css') }}?v=20261111-visueel">
@@ -35,7 +35,7 @@
 
     <section class="ai-sectie ai-achtergrond" aria-labelledby="ai-voorbeelden">
         <div class="container">
-            <h2 id="ai-voorbeelden">Van stilstaand beeld tot beweging.</h2>
+            <h2 id="ai-voorbeelden">AI-modelbeelden. Van stilstaand beeld tot beweging.</h2>
             <p class="ai-inleiding">Vijf modellen, van productfoto tot modelbeeld en video. Bekijk alle beelden en de oorspronkelijke productfoto's per model.</p>
             <div class="ai-galerij">
                 {% for voorbeeld in voorbeelden %}
@@ -87,6 +87,9 @@
                     <p>{{ tarief.omschrijving }}</p>
                 </article>
                 {% endfor %}
+            </div>
+            <div class="hero-knoppen">
+                <a href="/offerte?dienst=ai-modelfotografie" class="knop knop-geel">Vraag een AI-offerte aan <span aria-hidden="true">→</span></a>
             </div>
         </div>
     </section>

@@ -1,5 +1,19 @@
 # Besluiten
 
+## Livegang SEO-optimalisatie bestaande website — 1 december 2026
+
+- De negen meta titles uit fase 1 zijn goedgekeurd. De descriptions benoemen waar passend catalogi, modemerken en retailers. Productdata vermeldt de vanafprijs per product en de minimumopdracht voor losse werkzaamheden. AI vermeldt ook lifestylebeelden en video's.
+- Alleen de specifiek goedgekeurde dienstkoppen zijn aangepast. De commerciële introducties, doelgroepbeloften en argumenten over nabewerking en kwaliteitscontrole blijven behouden. Contextlinks verbinden bestaande diensten. De packshot-hero beschrijft het zichtbare tasdetail.
+- Kledingfotografie blijft volledig beschermd. Tarieven, navigatie, Analytics, cookie-instellingen en URL's blijven behouden. De release bevat de in fase 1 goedgekeurde dienstkeuze en voorselectie voor AI-modelfotografie in het bestaande offerteformulier.
+- Publicatie via GitHub `main` en de bestaande Railway-koppeling. De lokale SEO-audit met Search Console-cijfers, testwijzigingen en screenshots horen niet bij deze release.
+
+## SEO-optimalisatie fase 1 — 1 december 2026
+
+- De metadata van negen bestaande pagina's wordt lokaal aangescherpt. Kledingfotografie en het algemene Beeldbewerkingsoverzicht behouden hun metadata. De prijzen en bestaande canonieke URL's blijven behouden.
+- AI-modelfotografie is een eigen dienstkeuze in het bestaande offerteformulier. Het bestaande tariefblok leidt rechtstreeks naar die keuze. Wespi verzorgt de handmatige afwerking en kwaliteitscontrole.
+- De link vanuit Packshotfotografie over nabewerking gaat naar Productbeeldbewerking.
+- De SEO-focus ligt volledig op de bestaande website. Aanvullende landingspagina's worden niet voorbereid of ontwikkeld. De oorspronkelijke voorstellen staan in de lokale SEO-audit. De goedgekeurde selectie is hierboven vastgelegd. Kledingfotografie blijft volledig beschermd.
+
 ## Websitestatistieken — 1 december 2026
 
 - Google Analytics 4 (`G-DY5H9X4M2Z`) wordt centraal geladen op de Wespi-productiesite, uitsluitend na toestemming voor analytische cookies. Cookie-instellingen in de footer maken weigeren en intrekken mogelijk. Advertentieopslag, advertentiepersonalisatie en Google-signalen zijn uitgeschakeld in de tag.
