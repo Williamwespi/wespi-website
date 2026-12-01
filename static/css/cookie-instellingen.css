@@ -8,39 +8,79 @@
     text-decoration: underline;
 }
 
+/* Houd de viewport als scrollgebied voor de sticky balk. */
+body:has(> .cookie-instellingen:not([hidden])) {
+    overflow-x: clip;
+}
+
 .cookie-instellingen {
-    position: fixed;
+    position: sticky;
     z-index: 1000;
-    inset-inline-end: 1rem;
-    inset-block-end: 1rem;
-    width: min(25rem, calc(100% - 2rem));
-    max-height: calc(100% - 2rem);
-    overflow: auto;
-    padding: 1rem;
-    border: 1px solid var(--wespi-goud);
-    border-radius: .75rem;
-    background: #fff;
-    color: #222;
-    box-shadow: 0 .25rem 1.25rem #0002;
+    inset-block-end: 0;
+    max-block-size: 55dvh;
+    overflow-y: auto;
+    padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
+    border-block-start: 4px solid var(--wespi-geel);
+    background: var(--donkergrijs);
+    color: var(--wit);
+    box-shadow: 0 -.25rem 1.25rem #0002;
+}
+
+.cookie-instellingen__inhoud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 2rem;
 }
 
 .cookie-instellingen h2 {
+    margin: 0 0 .3rem;
+    color: var(--wespi-geel);
     font-size: 1.15rem;
 }
 
+.cookie-instellingen p {
+    max-width: 72ch;
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.cookie-instellingen a {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
 .cookie-instellingen__keuzes {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .5rem;
-    margin-top: .75rem;
 }
 
 .cookie-instellingen button {
-    background: #fff;
-    border: 1px solid currentColor;
+    min-height: 44px;
+    background: var(--wespi-geel);
+    border: 1px solid transparent;
     border-radius: .4rem;
-    color: inherit;
+    color: var(--wespi-zwart);
     cursor: pointer;
     font: inherit;
-    padding: .4rem .8rem;
+    font-weight: 700;
+    padding: .5rem 1rem;
+}
+
+.cookie-instellingen button:hover {
+    background: var(--wespi-goud-licht);
+}
+
+.cookie-instellingen :focus-visible {
+    outline: 2px solid var(--wit);
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .cookie-instellingen__inhoud {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+    }
 }

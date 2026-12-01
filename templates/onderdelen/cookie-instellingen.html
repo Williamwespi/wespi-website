@@ -1,10 +1,14 @@
 <section id="cookie-instellingen" class="cookie-instellingen" aria-labelledby="cookie-titel" hidden>
-    <h2 id="cookie-titel" tabindex="-1">Analytische cookies</h2>
-    <p>Met jouw toestemming meet Wespi met Google Analytics hoe bezoekers de website vinden en gebruiken.
-        Je kunt je keuze altijd aanpassen via Cookie-instellingen. Lees de <a href="/privacyverklaring">privacyverklaring</a>.</p>
-    <div class="cookie-instellingen__keuzes">
-        <button type="button" id="cookies-weigeren">Weigeren</button>
-        <button type="button" id="cookies-toestaan">Toestaan</button>
+    <div class="container cookie-instellingen__inhoud">
+        <div>
+            <h2 id="cookie-titel" tabindex="-1">Analytische cookies</h2>
+            <p>Met jouw toestemming meet Wespi met Google Analytics hoe bezoekers de website vinden en gebruiken.
+                Je kunt je keuze altijd aanpassen via Cookie-instellingen. Lees de <a href="/privacyverklaring">privacyverklaring</a>.</p>
+        </div>
+        <div class="cookie-instellingen__keuzes">
+            <button type="button" id="cookies-weigeren">Weigeren</button>
+            <button type="button" id="cookies-toestaan">Toestaan</button>
+        </div>
     </div>
 </section>
 <script src="{{ url_for('static', path='js/analytics.js') }}" defer

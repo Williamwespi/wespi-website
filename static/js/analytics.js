@@ -110,11 +110,11 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = gtag;
     opener.addEventListener('click', () => {
-        showPanel(panel.hidden);
+        showPanel(panel.hidden || (preference !== 'granted' && preference !== 'denied'));
         if (!panel.hidden) document.getElementById('cookie-titel').focus();
     });
     panel.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
+        if (event.key === 'Escape' && (preference === 'granted' || preference === 'denied')) {
             showPanel(false);
             opener.focus({ preventScroll: true });
         }
