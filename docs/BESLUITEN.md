@@ -2,7 +2,7 @@
 
 ## Websitestatistieken — 1 december 2026
 
-- Google Analytics 4 (`G-BFE7KTJZ2E`) wordt centraal geladen op de Wespi-productiesite, uitsluitend na toestemming voor analytische cookies. Cookie-instellingen in de footer maken weigeren en intrekken mogelijk. Advertentieopslag, advertentiepersonalisatie en Google-signalen zijn uitgeschakeld in de tag.
+- Google Analytics 4 (`G-DY5H9X4M2Z`) wordt centraal geladen op de Wespi-productiesite, uitsluitend na toestemming voor analytische cookies. Cookie-instellingen in de footer maken weigeren en intrekken mogelijk. Advertentieopslag, advertentiepersonalisatie en Google-signalen zijn uitgeschakeld in de tag.
 - De tag meet één paginaweergave per paginalading en gebruikt de actuele URL en verwijzende pagina voor herkomst. Een formulierantwoord telt niet als extra paginaweergave. Een geslaagde SMTP-verzending van het contactformulier levert bij bestaande analytische toestemming één `generate_lead`-gebeurtenis zonder formuliergegevens op.
 - Voor livegang in de GA4-property `generate_lead` als belangrijke gebeurtenis markeren, automatische formulierinteracties uitschakelen en controleren of Google-signalen en advertentiebestemmingen uit staan. De websitecode verandert deze instellingen niet.
 
