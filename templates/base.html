@@ -227,6 +227,10 @@
     {% block extra_head %}
     {% endblock %}
 
+    {% if analytics_enabled %}
+    <link rel="stylesheet" href="{{ url_for('static', path='css/cookie-instellingen.css') }}">
+    {% endif %}
+
 </head>
 
 
@@ -246,6 +250,9 @@
 
     {% include "onderdelen/footer.html" %}
 
+    {% if analytics_enabled %}
+    {% include "onderdelen/cookie-instellingen.html" %}
+    {% endif %}
 
     <script
         src="{{ url_for('static', path='js/main.js') }}?v=20261105-fase4.1"

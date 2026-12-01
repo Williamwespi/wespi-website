@@ -36,4 +36,8 @@ def social_context(request):
     return {
         "social_url": SITE_URL + request.url.path if image else None,
         "social_image": SITE_URL + "/static/" + image if image else None,
+        "analytics_enabled": (
+            request.app.state.analytics_enabled
+            and request.url.hostname in {"www.wespi.nl", "wespi.nl"}
+        ),
     }

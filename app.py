@@ -63,6 +63,7 @@ class PageCompression(GZipMiddleware):
 def create_app():
     production = environment() == "production"
     application = FastAPI(debug=False, docs_url=None, redoc_url=None, openapi_url=None)
+    application.state.analytics_enabled = production
     application.add_middleware(PageCompression, minimum_size=1024, compresslevel=5)
     application.add_middleware(ResponsePolicy, production=production)
 
