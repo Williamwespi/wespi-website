@@ -125,23 +125,47 @@ def _send_contact_email(
 
 
 def _send_email(message: EmailMessage, configuration: SMTPConfiguration) -> None:
-    tls_context = ssl.create_default_context()
-    implicit_tls = configuration.port == 465
-    connection = (
-        smtplib.SMTP_SSL(configuration.host, configuration.port, timeout=15, context=tls_context)
-        if implicit_tls else
-        smtplib.SMTP(configuration.host, configuration.port, timeout=15)
-    )
-    with connection as server:
-        server.ehlo()
-        if not implicit_tls:
-            server.starttls(context=tls_context)
+    phase = "tls_context"
+    try:
+        tls_context = ssl.create_default_context()
+        implicit_tls = configuration.port == 465
+        phase = "connect_tls" if implicit_tls else "connect"
+        connection = (
+            smtplib.SMTP_SSL(configuration.host, configuration.port, timeout=15, context=tls_context)
+            if implicit_tls else
+            smtplib.SMTP(configuration.host, configuration.port, timeout=15)
+        )
+        with connection as server:
+            phase = "ehlo"
             server.ehlo()
-        if configuration.username:
-            server.login(configuration.username, configuration.password)
-        refused_recipients = server.send_message(message)
-        if refused_recipients:
-            raise smtplib.SMTPRecipientsRefused(refused_recipients)
+            if not implicit_tls:
+                phase = "starttls"
+                server.starttls(context=tls_context)
+                phase = "ehlo_after_starttls"
+                server.ehlo()
+            if configuration.username:
+                phase = "login"
+                server.login(configuration.username, configuration.password)
+            phase = "send_message"
+            refused_recipients = server.send_message(message)
+            if refused_recipients:
+                raise smtplib.SMTPRecipientsRefused(refused_recipients)
+            phase = "quit"
+    except (OSError, ValueError) as error:
+        codes = {}
+        for field in ("smtp_code", "errno", "winerror", "verify_code"):
+            code = getattr(error, field, None)
+            if type(code) is int:
+                codes[field] = code
+        if isinstance(error, smtplib.SMTPRecipientsRefused):
+            codes["smtp_recipient_codes"] = sorted({
+                code for code, _ in error.recipients.values() if type(code) is int
+            })
+        logger.error(
+            "SMTP-verzending mislukt: fase=%s exceptiontype=%s foutcodes=%s",
+            phase, type(error).__name__, codes,
+        )
+        raise
 
 
 @router.get(
