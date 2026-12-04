@@ -1,5 +1,9 @@
 # Besluiten
 
+## Websitestatistieken offerteformulier — 4 december 2026
+
+- Een geslaagde SMTP-verzending van het offerteformulier levert net als bij Contact één bestaande GA4-gebeurtenis `generate_lead` op, uitsluitend bij bestaande analytische cookietoestemming en zonder formuliergegevens.
+
 ## Livegang SEO-optimalisatie bestaande website — 1 december 2026
 
 - De negen meta titles uit fase 1 zijn goedgekeurd. De descriptions benoemen waar passend catalogi, modemerken en retailers. Productdata vermeldt de vanafprijs per product en de minimumopdracht voor losse werkzaamheden. AI vermeldt ook lifestylebeelden en video's.

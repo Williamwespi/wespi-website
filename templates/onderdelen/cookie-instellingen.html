@@ -11,7 +11,7 @@
         </div>
     </div>
 </section>
-<script src="{{ url_for('static', path='js/analytics.js') }}" defer
+<script src="{{ url_for('static', path='js/analytics.js') }}?v=20261204" defer
         data-measurement-id="G-DY5H9X4M2Z"
         {% if request.method == 'POST' %}data-form-response{% endif %}
-        {% if form_success and request.url.path == '/contact' %}data-contact-success{% endif %}></script>
+        {% if request.method == 'POST' and form_success and request.url.path in ('/contact', '/offerte') %}data-lead-success{% endif %}></script>

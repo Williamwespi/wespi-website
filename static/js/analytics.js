@@ -14,7 +14,7 @@
     let tag;
     let configured = false;
     let preference = readPreference();
-    let contactSuccess = settings.contactSuccess !== undefined && preference === 'granted';
+    let leadPending = settings.leadSuccess !== undefined && preference === 'granted';
 
     function readPreference() {
         try {
@@ -41,8 +41,8 @@
             cookie_domain: 'auto',
             cookie_flags: 'SameSite=Lax;Secure',
         });
-        if (contactSuccess) {
-            contactSuccess = false;
+        if (leadPending) {
+            leadPending = false;
             gtag('event', 'generate_lead', { send_to: measurementId });
         }
     }
@@ -60,7 +60,7 @@
         const granted = preference === 'granted';
         window[disableKey] = !granted;
         if (!granted) {
-            contactSuccess = false;
+            leadPending = false;
             if (configured) gtag('consent', 'update', consent);
             removeAnalyticsCookies();
         } else if (configured) {
